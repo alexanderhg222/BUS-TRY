@@ -356,9 +356,13 @@ async def get_seats(schedule_id: str):
     if not schedule:
         raise HTTPException(status_code=404, detail="Schedule not found")
     
+    schedule = clean_mongo_doc(schedule)
+    
     bus = buses_collection.find_one({"id": schedule["bus_id"]})
     if not bus:
         raise HTTPException(status_code=404, detail="Bus not found")
+    
+    bus = clean_mongo_doc(bus)
     
     return {
         "seat_layout": bus["seat_layout"],
