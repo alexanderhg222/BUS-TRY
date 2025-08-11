@@ -280,7 +280,7 @@ async def login(credentials: UserLogin):
     if not user or not verify_password(credentials.password, user["password"]):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
-    user_data = {k: v for k, v in user.items() if k != "password"}
+    user_data = {k: v for k, v in user.items() if k not in ["password", "_id"]}
     token = create_token(user_data)
     
     return {"user": user_data, "token": token}
