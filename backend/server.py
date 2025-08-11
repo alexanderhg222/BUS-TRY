@@ -309,16 +309,21 @@ async def search_routes(search: RouteSearch):
     if not route:
         return {"schedules": []}
     
+    route = clean_mongo_doc(route)
+    
     # Find schedules
     schedules = list(schedules_collection.find({
         "route_id": route["id"],
         "date": search.date
     }))
     
+    schedules = clean_mongo_docs(schedules)
+    
     # Enrich with route and bus data
     enriched_schedules = []
     for schedule in schedules:
         bus = buses_collection.find_one({"id": schedule["bus_id"]})
+        bus = clean_mongo_doc(bus)
         schedule_data = {
             "id": schedule["id"],
             "route": route,
