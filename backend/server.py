@@ -268,8 +268,8 @@ async def register(user: UserRegister):
     
     users_collection.insert_one(new_user)
     
-    # Remove password from response
-    user_data = {k: v for k, v in new_user.items() if k != "password"}
+    # Remove password and _id from response
+    user_data = {k: v for k, v in new_user.items() if k not in ["password", "_id"]}
     token = create_token(user_data)
     
     return {"user": user_data, "token": token}
