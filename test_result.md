@@ -107,87 +107,108 @@ user_problem_statement: "Sistema de reserva de viajes de buses para Perú con au
 backend:
   - task: "Sistema de autenticación tradicional"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implementado sistema de login/registro con JWT, cuenta admin hardcodeada (admin@redbus.com / admin123)"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Admin login successful with admin@redbus.com/admin123. User registration and login working correctly. JWT tokens generated properly."
 
   - task: "Base de datos MongoDB con colecciones"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Creadas colecciones: users, routes, schedules, buses, bookings, payments con datos iniciales"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Database initialized successfully with 306 routes, 2 buses, admin user created. All collections working properly. Fixed ObjectId serialization issues."
 
   - task: "APIs de búsqueda de viajes"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "API de búsqueda por origen, destino y fecha con departamentos del Perú"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Route search API working correctly. Found 8 schedules for Lima->Cusco. Departments API returns 18 departments including Lima, Cusco, Arequipa, Trujillo."
 
   - task: "Sistema de selección de asientos"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "API para obtener layout de asientos y asientos ocupados"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Seat selection API working correctly. Returns seat layout with 40 total seats, tracks booked seats properly."
 
   - task: "Sistema de reservas"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "API para crear reservas con validación de asientos disponibles"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Booking creation working correctly. Successfully created booking with seat validation, payment simulation, and proper data persistence."
 
   - task: "Panel administrativo - APIs"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "APIs admin para stats, gestión de reservas, horarios, rutas y buses"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Admin APIs working correctly. Stats show 1 user, 2 bookings, 90.0 revenue, 306 routes, 2 buses. Admin bookings retrieval working with enriched data."
 
   - task: "Simulación de pagos"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Sistema de pagos simulado que crea registros automáticamente"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Payment simulation working correctly. Automatically creates payment records with 'completed' status when booking is created."
 
 frontend:
   - task: "Pantalla principal con búsqueda"
