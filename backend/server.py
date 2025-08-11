@@ -378,6 +378,8 @@ async def create_booking(booking: BookingRequest, current_user: dict = Depends(g
     if not schedule:
         raise HTTPException(status_code=404, detail="Schedule not found")
     
+    schedule = clean_mongo_doc(schedule)
+    
     # Check seat availability
     booked_seats = schedule.get("booked_seats", [])
     for seat in booking.selected_seats:
@@ -418,6 +420,10 @@ async def create_booking(booking: BookingRequest, current_user: dict = Depends(g
         "created_at": datetime.utcnow().isoformat()
     }
     payments_collection.insert_one(payment_data)
+    
+    # Clean the response data
+    booking_data = clean_mongo_doc(booking_data)
+    payment_data = clean_mongo_doc(payment_data)
     
     return {"booking": booking_data, "payment": payment_data}
 
