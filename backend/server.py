@@ -468,15 +468,20 @@ async def get_admin_stats(admin_user: dict = Depends(get_admin_user)):
 @app.get("/api/admin/bookings")
 async def get_all_bookings(admin_user: dict = Depends(get_admin_user)):
     bookings = list(bookings_collection.find())
+    bookings = clean_mongo_docs(bookings)
     
     # Enrich with user, schedule and route data
     enriched_bookings = []
     for booking in bookings:
         user = users_collection.find_one({"id": booking["user_id"]})
+        user = clean_mongo_doc(user)
         schedule = schedules_collection.find_one({"id": booking["schedule_id"]})
         if schedule:
+            schedule = clean_mongo_doc(schedule)
             route = routes_collection.find_one({"id": schedule["route_id"]})
+            route = clean_mongo_doc(route)
             bus = buses_collection.find_one({"id": schedule["bus_id"]})
+            bus = clean_mongo_doc(bus)
             booking["user"] = user
             booking["schedule"] = schedule
             booking["route"] = route
