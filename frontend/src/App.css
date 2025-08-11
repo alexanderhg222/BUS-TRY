@@ -1,38 +1,367 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 .App {
-    text-align: center;
+  text-align: center;
 }
 
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Custom styles for the bus booking system */
+.seat-layout {
+  display: grid;
+  gap: 4px;
+  justify-content: center;
+  padding: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.seat-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 4px;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.seat {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.App-link {
-    color: #61dafb;
+.seat:hover {
+  border-color: #ef4444;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.seat.available {
+  background-color: white;
+  border-color: #d1d5db;
+}
+
+.seat.selected {
+  background-color: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+.seat.booked {
+  background-color: #9ca3af;
+  color: white;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.seat.empty {
+  visibility: hidden;
+}
+
+/* Responsive design improvements */
+@media (max-width: 768px) {
+  .seat {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+}
+
+/* Animation for loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom gradient backgrounds */
+.gradient-pink-red {
+  background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
+}
+
+.gradient-blue-purple {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+/* Form improvements */
+.form-input {
+  @apply w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent;
+}
+
+.form-select {
+  @apply w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent bg-white;
+}
+
+.btn-primary {
+  @apply bg-red-500 text-white px-6 py-2 rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-800 px-6 py-2 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+}
+
+.card-header {
+  @apply border-b border-gray-200 pb-4 mb-4;
+}
+
+/* Filter sidebar */
+.filter-sidebar {
+  @apply w-64 bg-white rounded-lg shadow-sm p-4 space-y-6;
+}
+
+.filter-group {
+  @apply space-y-2;
+}
+
+.filter-title {
+  @apply font-medium text-gray-900 mb-2;
+}
+
+.filter-option {
+  @apply flex items-center space-x-2;
+}
+
+.filter-option input[type="radio"],
+.filter-option input[type="checkbox"] {
+  @apply text-red-500 focus:ring-red-500;
+}
+
+/* Schedule card styles */
+.schedule-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow;
+}
+
+.schedule-card .company-logo {
+  @apply w-20 h-16 bg-red-500 text-white rounded flex items-center justify-center;
+}
+
+.schedule-card .amenity-icon {
+  @apply w-4 h-4 bg-blue-500 rounded-full;
+}
+
+.schedule-card .rating-badge {
+  @apply bg-green-500 text-white px-2 py-1 rounded text-sm font-medium;
+}
+
+.schedule-card .discount-badge {
+  @apply bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs font-medium;
+}
+
+/* Promotional banners */
+.promo-banner {
+  @apply text-white p-4 rounded-lg text-center;
+}
+
+.promo-banner.primary {
+  @apply bg-pink-500;
+}
+
+.promo-banner.secondary {
+  @apply bg-purple-500;
+}
+
+.promo-banner.tertiary {
+  @apply bg-blue-500;
+}
+
+.promo-banner.quaternary {
+  @apply bg-orange-500;
+}
+
+.promo-banner.quinary {
+  @apply bg-purple-900;
+}
+
+/* Booking summary styles */
+.booking-summary {
+  @apply w-80 bg-white rounded-lg shadow-sm p-6 space-y-4;
+}
+
+.booking-summary .summary-row {
+  @apply flex justify-between items-center;
+}
+
+.booking-summary .total-row {
+  @apply flex justify-between items-center font-bold text-lg border-t pt-4;
+}
+
+/* Admin panel styles */
+.admin-nav {
+  @apply flex space-x-8 border-b border-gray-200;
+}
+
+.admin-nav-item {
+  @apply py-4 px-2 border-b-2 font-medium text-sm transition-colors;
+}
+
+.admin-nav-item.active {
+  @apply border-red-500 text-red-600;
+}
+
+.admin-nav-item.inactive {
+  @apply border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300;
+}
+
+.admin-card {
+  @apply bg-white p-6 rounded-lg shadow;
+}
+
+.admin-stat {
+  @apply text-3xl font-bold;
+}
+
+.admin-stat.blue { @apply text-blue-600; }
+.admin-stat.green { @apply text-green-600; }
+.admin-stat.purple { @apply text-purple-600; }
+.admin-stat.orange { @apply text-orange-600; }
+
+/* Table styles */
+.admin-table {
+  @apply min-w-full divide-y divide-gray-200;
+}
+
+.admin-table th {
+  @apply px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+}
+
+.admin-table td {
+  @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+}
+
+.status-badge {
+  @apply px-2 inline-flex text-xs leading-5 font-semibold rounded-full;
+}
+
+.status-badge.success {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-badge.warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-badge.error {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Modal styles */
+.modal-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+}
+
+.modal-content {
+  @apply bg-white rounded-lg shadow-xl max-w-md w-full mx-4;
+}
+
+.modal-header {
+  @apply px-6 py-4 border-b border-gray-200;
+}
+
+.modal-body {
+  @apply px-6 py-4;
+}
+
+.modal-footer {
+  @apply px-6 py-4 border-t border-gray-200 flex justify-end space-x-2;
+}
+
+/* Loading styles */
+.loading-spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-b-2 border-red-500;
+}
+
+.loading-text {
+  @apply text-gray-600 animate-pulse;
+}
+
+/* Success/Error messages */
+.alert {
+  @apply p-4 rounded-md;
+}
+
+.alert.success {
+  @apply bg-green-50 text-green-800 border border-green-200;
+}
+
+.alert.error {
+  @apply bg-red-50 text-red-800 border border-red-200;
+}
+
+.alert.warning {
+  @apply bg-yellow-50 text-yellow-800 border border-yellow-200;
+}
+
+.alert.info {
+  @apply bg-blue-50 text-blue-800 border border-blue-200;
+}
+
+/* Responsive improvements */
+@media (max-width: 640px) {
+  .schedule-card {
+    @apply p-4;
+  }
+  
+  .booking-summary {
+    @apply w-full;
+  }
+  
+  .filter-sidebar {
+    @apply w-full;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+}
+
+/* Dark mode support (if needed in future) */
+@media (prefers-color-scheme: dark) {
+  /* Dark mode styles can be added here */
+}
+
+/* Accessibility improvements */
+.focus-visible {
+  @apply focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .seat {
+    border-width: 3px;
+  }
+  
+  .btn-primary {
+    @apply border-2 border-red-700;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
