@@ -123,6 +123,8 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
         user = users_collection.find_one({"id": payload["user_id"]})
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
+        # Remove _id from user object
+        user = {k: v for k, v in user.items() if k != "_id"}
         return user
     except jwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="Token expired")
