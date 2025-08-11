@@ -101,6 +101,16 @@ class BusCreate(BaseModel):
     seat_layout: List[List[str]]
 
 # Utility Functions
+def clean_mongo_doc(doc):
+    """Remove MongoDB _id field from document"""
+    if doc and "_id" in doc:
+        doc.pop("_id")
+    return doc
+
+def clean_mongo_docs(docs):
+    """Remove MongoDB _id field from list of documents"""
+    return [clean_mongo_doc(doc) for doc in docs]
+
 def hash_password(password: str) -> str:
     return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
 
