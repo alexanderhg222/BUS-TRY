@@ -431,14 +431,18 @@ async def create_booking(booking: BookingRequest, current_user: dict = Depends(g
 @app.get("/api/bookings/my")
 async def get_my_bookings(current_user: dict = Depends(get_current_user)):
     bookings = list(bookings_collection.find({"user_id": current_user["id"]}))
+    bookings = clean_mongo_docs(bookings)
     
     # Enrich with schedule and route data
     enriched_bookings = []
     for booking in bookings:
         schedule = schedules_collection.find_one({"id": booking["schedule_id"]})
         if schedule:
+            schedule = clean_mongo_doc(schedule)
             route = routes_collection.find_one({"id": schedule["route_id"]})
+            route = clean_mongo_doc(route)
             bus = buses_collection.find_one({"id": schedule["bus_id"]})
+            bus = clean_mongo_doc(bus)
             booking["schedule"] = schedule
             booking["route"] = route
             booking["bus"] = bus
