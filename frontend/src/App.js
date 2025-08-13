@@ -1473,9 +1473,18 @@ function App() {
     setCurrentView('admin');
   };
 
+  const handleLoginClick = () => {
+    setShowLoginModal(true);
+  };
+
   return (
     <div className="App">
-      <Navbar user={user} onLogout={handleLogout} />
+      <Navbar 
+        user={user} 
+        onLogout={handleLogout} 
+        onLoginClick={handleLoginClick}
+        onAdminClick={handleAdminPanelClick}
+      />
       
       {currentView === 'search' && (
         <SearchForm onSearch={handleSearch} departments={departments} />
