@@ -26,7 +26,7 @@ const Navbar = ({ user, onLogout }) => {
               </button>
             </>
           ) : (
-            <button className="bg-red-600 px-3 py-1 rounded text-sm">
+            <button  className="bg-red-600 px-3 py-1 rounded text-sm">
               Iniciar Sesión
             </button>
           )}
