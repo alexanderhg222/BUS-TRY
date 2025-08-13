@@ -1293,13 +1293,17 @@ const AdminPanel = ({ user, onBack }) => {
 
         {activeTab === 'schedules' && (
           <div className="bg-white rounded-lg shadow">
-            <div className="px-6 py-4 border-b">
+            <div className="px-6 py-4 border-b flex justify-between items-center">
               <h2 className="text-xl font-semibold">Horarios de Buses</h2>
+              <button className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                + Nuevo Horario
+              </button>
             </div>
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ruta</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Bus</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fecha</th>
@@ -1307,16 +1311,20 @@ const AdminPanel = ({ user, onBack }) => {
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Llegada</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Precio</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Asientos Disp.</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {schedules.slice(0, 20).map((schedule) => (
+                  {schedules.slice(0, 50).map((schedule) => (
                     <tr key={schedule.id}>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        {schedule.id.slice(0, 8)}...
+                      </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                         {schedule.route?.origin} → {schedule.route?.destination}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                        {schedule.bus?.bus_number}
+                        {schedule.bus?.bus_number} ({schedule.bus?.company})
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                         {schedule.date}
@@ -1331,12 +1339,159 @@ const AdminPanel = ({ user, onBack }) => {
                         S/ {schedule.price.toFixed(2)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                        {schedule.available_seats}
+                        {schedule.available_seats}/{schedule.bus?.total_seats}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                        <button className="text-blue-600 hover:text-blue-900">Editar</button>
+                        <button className="text-red-600 hover:text-red-900">Eliminar</button>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="px-6 py-4 bg-gray-50 text-sm text-gray-600">
+              Mostrando 50 de {schedules.length} horarios
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'routes' && (
+          <div className="bg-white rounded-lg shadow">
+            <div className="px-6 py-4 border-b flex justify-between items-center">
+              <h2 className="text-xl font-semibold">Rutas</h2>
+              <button className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                + Nueva Ruta
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Origen</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Destino</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Distancia</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Duración</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Horarios</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {routes.slice(0, 50).map((route) => {
+                    const routeSchedulesCount = schedules.filter(s => s.route_id === route.id).length;
+                    return (
+                      <tr key={route.id}>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {route.id.slice(0, 8)}...
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {route.origin}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {route.destination}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {route.distance} km
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {route.duration}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {routeSchedulesCount} horarios
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                          <button className="text-blue-600 hover:text-blue-900">Editar</button>
+                          <button className="text-red-600 hover:text-red-900">Eliminar</button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className="px-6 py-4 bg-gray-50 text-sm text-gray-600">
+              Mostrando 50 de {routes.length} rutas
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'buses' && (
+          <div className="bg-white rounded-lg shadow">
+            <div className="px-6 py-4 border-b flex justify-between items-center">
+              <h2 className="text-xl font-semibold">Buses</h2>
+              <button className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                + Nuevo Bus
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Número de Bus</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Compañía</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total Asientos</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tipo de Servicio</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amenidades</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Horarios</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {buses.map((bus) => {
+                    const busSchedulesCount = schedules.filter(s => s.bus_id === bus.id).length;
+                    return (
+                      <tr key={bus.id}>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {bus.id.slice(0, 8)}...
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {bus.bus_number}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {bus.company}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {bus.total_seats}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          <span className={`px-2 py-1 text-xs rounded-full ${
+                            bus.service_type === 'VIP' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'
+                          }`}>
+                            {bus.service_type}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 text-sm text-gray-900">
+                          <div className="flex flex-wrap gap-1">
+                            {bus.amenities.slice(0, 3).map((amenity, index) => (
+                              <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+                                {amenity}
+                              </span>
+                            ))}
+                            {bus.amenities.length > 3 && (
+                              <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+                                +{bus.amenities.length - 3} más
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {busSchedulesCount} horarios
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                          <button className="text-green-600 hover:text-green-900">Ver Asientos</button>
+                          <button className="text-blue-600 hover:text-blue-900">Editar</button>
+                          <button className="text-red-600 hover:text-red-900">Eliminar</button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div className="px-6 py-4 bg-gray-50 text-sm text-gray-600">
+              Mostrando {buses.length} buses
             </div>
           </div>
         )}
