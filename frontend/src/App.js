@@ -96,10 +96,15 @@ const LoginModal = ({ isOpen, onClose, onLogin }) => {
         </div>
 
         {/* Admin credentials info */}
-        <div className="bg-blue-50 p-3 rounded mb-4 text-sm">
-          <p className="font-semibold">Cuenta de Administrador:</p>
-          <p>Email: admin@redbus.com</p>
-          <p>Contraseña: admin123</p>
+        <div className="bg-red-50 border-2 border-red-200 p-4 rounded-lg mb-6">
+          <div className="text-center">
+            <h3 className="font-bold text-red-700 text-lg mb-3">🔑 CREDENCIALES DE ADMINISTRADOR</h3>
+            <div className="bg-white p-3 rounded border border-red-300">
+              <p className="font-semibold text-red-600 mb-1">📧 Email: admin@redbus.com</p>
+              <p className="font-semibold text-red-600">🔒 Contraseña: admin123</p>
+            </div>
+            <p className="text-red-600 text-sm mt-2 italic">👆 Usa estas credenciales para acceder al panel de administrador</p>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit}>
