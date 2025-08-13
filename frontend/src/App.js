@@ -4,7 +4,7 @@ import './App.css';
 const API_BASE_URL = process.env.REACT_APP_BACKEND_URL;
 
 // Components
-const Navbar = ({ user, onLogout }) => {
+const Navbar = ({ user, onLogout, onLoginClick, onAdminClick }) => {
   return (
     <nav className="bg-red-500 text-white p-4">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
@@ -17,16 +17,22 @@ const Navbar = ({ user, onLogout }) => {
             <>
               <span>Hola, {user.name}</span>
               {user.role === 'admin' && (
-                <button className="bg-red-600 px-3 py-1 rounded text-sm">
+                <button 
+                  onClick={onAdminClick}
+                  className="bg-red-600 px-3 py-1 rounded text-sm hover:bg-red-700"
+                >
                   Admin Panel
                 </button>
               )}
-              <button onClick={onLogout} className="bg-red-600 px-3 py-1 rounded text-sm">
+              <button onClick={onLogout} className="bg-red-600 px-3 py-1 rounded text-sm hover:bg-red-700">
                 Cerrar Sesión
               </button>
             </>
           ) : (
-            <button  className="bg-red-600 px-3 py-1 rounded text-sm">
+            <button 
+              onClick={onLoginClick}
+              className="bg-red-600 px-3 py-1 rounded text-sm hover:bg-red-700"
+            >
               Iniciar Sesión
             </button>
           )}
